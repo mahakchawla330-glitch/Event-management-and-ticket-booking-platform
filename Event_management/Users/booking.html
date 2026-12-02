@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/booking.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+            <a href="../Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <main class="booking-page">
+
+        <!-- STEP 1: review the booking -->
+        <section id="reviewBox" class="booking-box hidden">
+            <h1>Review Your <span>Booking</span></h1>
+
+            <div class="info-table">
+                <p><span>Event</span> <strong id="bkEvent"></strong></p>
+                <p><span>Date and time</span> <strong id="bkDate"></strong></p>
+                <p><span>Venue</span> <strong id="bkVenue"></strong></p>
+                <p><span>Selected seats</span> <strong id="bkSeats" class="seat-chips"></strong></p>
+                <p><span>Number of seats</span> <strong id="bkSeatCount"></strong></p>
+                <p><span>Price per seat</span> <strong id="bkPrice"></strong></p>
+                <p class="total-line"><span>Total amount</span> <strong id="bkTotal"></strong></p>
+            </div>
+
+            <p id="bkMessage" class="booking-message"></p>
+
+            <div class="action-row">
+                <a id="changeSeatsLink" href="../Users/seat-selection.html" class="secondary-button">Change Seats</a>
+                <button type="button" id="confirmButton" class="main-button">Confirm Booking</button>
+            </div>
+        </section>
+
+        <!-- STEP 2: booking confirmation -->
+        <section id="confirmBox" class="booking-box confirm-box hidden">
+            <div class="check-icon">&#10004;</div>
+            <h1>Booking <span>Created!</span></h1>
+            <p class="confirm-text">Your seats are reserved. Please complete the demo payment to confirm your tickets.</p>
+
+            <div class="info-table">
+                <p><span>Booking ID</span> <strong id="cfBookingId"></strong></p>
+                <p><span>Event</span> <strong id="cfEvent"></strong></p>
+                <p><span>Seats</span> <strong id="cfSeats"></strong></p>
+                <p><span>Total amount</span> <strong id="cfTotal"></strong></p>
+                <p><span>Payment status</span> <strong id="cfPayment"></strong></p>
+                <p><span>Booking status</span> <strong id="cfStatus"></strong></p>
+            </div>
+
+            <div class="action-row">
+                <a href="../Users/my-bookings.html" class="secondary-button">My Bookings</a>
+                <a id="payNowLink" href="../Users/payment.html" class="main-button">Proceed to Payment</a>
+            </div>
+        </section>
+
+        <!-- When no seats were selected -->
+        <section id="emptyBox" class="booking-box confirm-box hidden">
+            <h1>No seats <span>selected</span></h1>
+            <p class="confirm-text">Please choose an event and select your seats first.</p>
+            <div class="action-row">
+                <a href="../Users/events.html" class="main-button">Go to Shows</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../Storage/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="../API/booking.js"></script>
+</body>
+</html>

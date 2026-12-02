@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shows | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/events.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+            <a href="../Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <main class="events-page">
+        <h1>All <span>Shows</span></h1>
+        <p class="page-subtitle">Search and filter to find the perfect event.</p>
+
+        <!-- FILTER BAR -->
+        <section class="filter-bar">
+            <div class="filter-item">
+                <label for="searchInput">Search</label>
+                <input type="text" id="searchInput" placeholder="Event, artist or city">
+            </div>
+
+            <div class="filter-item">
+                <label for="categorySelect">Category</label>
+                <select id="categorySelect"></select>
+            </div>
+
+            <div class="filter-item">
+                <label for="locationInput">City</label>
+                <select id="locationInput"></select>
+            </div>
+
+            <div class="filter-item">
+                <label for="dateInput">Date (from)</label>
+                <input type="date" id="dateInput">
+            </div>
+
+            <div class="filter-item">
+                <label for="sortSelect">Sort by price</label>
+                <select id="sortSelect">
+                    <option value="none">Default</option>
+                    <option value="low">Low to High</option>
+                    <option value="high">High to Low</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <button type="button" id="clearButton" class="clear-button">Clear Filters</button>
+            </div>
+        </section>
+
+        <p id="resultCount" class="result-count"></p>
+
+        <!-- EVENT CARDS ARE ADDED HERE BY JAVASCRIPT -->
+        <div id="eventsList" class="events-grid"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../Storage/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="../API/events.js"></script>
+</body>
+</html>

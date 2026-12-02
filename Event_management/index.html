@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Smart Seat</title>
+    <link rel="stylesheet" href="Assets/css/style.css">
+    <link rel="stylesheet" href="Assets/css/home.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="Users/events.html">Shows</a>
+            <a href="Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <!-- HERO SECTION (two columns) -->
+    <section class="hero">
+        <div class="hero-left">
+            <p class="small-tag">&#127915; ONLINE EVENT BOOKING</p>
+            <h1>BOOK YOUR <span>PERFECT SEAT</span></h1>
+            <p class="hero-text">
+                Choose your favourite movie, concert, comedy show or sports event.
+                Pick your seat on the seat map and book your tickets in a few clicks.
+            </p>
+        </div>
+
+        <div class="hero-right">
+            <!-- Search panel -->
+            <form id="searchForm" class="search-panel">
+                <h2>Find Your Show</h2>
+
+                <label for="searchInput">Search</label>
+                <input type="text" id="searchInput" placeholder="Event, artist, comedy...">
+
+                <label for="locationInput">Location</label>
+                <input type="text" id="locationInput" placeholder="City name">
+
+                <label for="dateInput">Date</label>
+                <input type="date" id="dateInput">
+
+                <button type="submit" class="gold-button">Search Shows</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- BROWSE BY CATEGORY -->
+    <section class="section">
+        <h2 class="section-title">Browse by <span>Category</span></h2>
+        <div class="category-list">
+            <button class="category-button active-category" data-category="All">All</button>
+            <button class="category-button" data-category="Movies">Movies</button>
+            <button class="category-button" data-category="Concerts">Concerts</button>
+            <button class="category-button" data-category="Theatre">Theatre</button>
+            <button class="category-button" data-category="Comedy">Comedy</button>
+            <button class="category-button" data-category="Sports">Sports</button>
+        </div>
+    </section>
+
+    <!-- POPULAR EVENTS -->
+    <section class="section">
+        <h2 class="section-title">Popular <span>Events</span></h2>
+        <div id="popularEvents" class="event-grid"></div>
+    </section>
+
+    <!-- UPCOMING EVENTS -->
+    <section class="section">
+        <h2 class="section-title">Upcoming <span>Events</span></h2>
+        <div id="upcomingEvents" class="event-grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="Storage/storage.js"></script>
+    <script src="API/main.js"></script>
+    <script src="API/home.js"></script>
+</body>
+</html>

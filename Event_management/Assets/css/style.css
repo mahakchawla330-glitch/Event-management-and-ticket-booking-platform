@@ -1,0 +1,169 @@
+/* ===== style.css : common styles used on every page ===== */
+
+/* Colors stored in variables so we can reuse them */
+:root {
+    --bg-dark: #0f1320;
+    --bg-card: #1a2033;
+    --gold: #f5c518;
+    --text-white: #ffffff;
+    --text-grey: #b8bdc9;
+    --border: #2b3350;
+}
+
+/* Reset default browser spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ----- Navbar ----- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-white);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--text-grey);
+    padding-bottom: 4px;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* Active page link is golden */
+.nav-links a.active {
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+}
+
+.nav-login {
+    background-color: var(--gold);
+    color: #000000;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.nav-login:hover {
+    opacity: 0.85;
+}
+
+/* ----- Page content and footer ----- */
+.page-content {
+    min-height: 60vh;
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.page-content h1 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.page-content p {
+    color: var(--text-grey);
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border);
+    color: var(--text-grey);
+}
+
+/* ----- Responsive: tablet and mobile ----- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-content {
+        padding: 40px 20px;
+    }
+}
+
+
+/* ----- Event posters (events, home and details pages) ----- */
+/* The poster image sits on top of the colored box + emoji, so a failed image falls back to the box */
+.poster-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* fills the box without stretching the picture */
+    z-index: 1;
+}
+
+/* Status label on a poster: Upcoming / Completed / Date TBA */
+.event-status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: var(--gold);
+}
+
+.event-status-completed {
+    color: #d6d9e2;
+}
+
+.event-status-ongoing {
+    color: #7dffb0;
+}
+
+.event-status-tba {
+    color: #ffe29a;
+}
+
+.demo-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text-grey);
+}

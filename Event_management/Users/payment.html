@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/booking.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+            <a href="../Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <main class="booking-page">
+
+        <!-- Payment summary -->
+        <section id="paymentBox" class="booking-box hidden">
+            <h1><span>Payment</span></h1>
+
+            <div class="info-table">
+                <p><span>Booking ID</span> <strong id="payBookingId"></strong></p>
+                <p><span>Event</span> <strong id="payEvent"></strong></p>
+                <p><span>Selected seats</span> <strong id="paySeats" class="seat-chips"></strong></p>
+                <p><span>Ticket price (per seat)</span> <strong id="payPrice"></strong></p>
+                <p class="total-line"><span>Total amount</span> <strong id="payTotal"></strong></p>
+                <p><span>Payment status</span> <strong id="payPaymentStatus"></strong></p>
+                <p><span>Booking status</span> <strong id="payBookingStatus"></strong></p>
+            </div>
+
+            <div id="demoOptions" class="demo-options">
+                <p>Choose payment method:</p>
+                <label class="radio-row">
+                    <input type="radio" name="payMethod" id="methodOnline" checked>
+                    Online
+                </label>
+                <label class="radio-row">
+                    <input type="radio" name="payMethod" id="methodCash">
+                    Cash (pay at venue)
+                </label>
+            </div>
+
+            <p id="payMessage" class="payment-message"></p>
+
+            <div class="action-row">
+                <button type="button" id="payButton" class="main-button">Confirm Booking</button>
+            </div>
+
+            <!-- Shown after a successful payment -->
+            <div id="afterPayLinks" class="action-row hidden">
+                <a href="../Users/my-bookings.html" class="main-button">View My Tickets</a>
+                <a href="../Users/events.html" class="secondary-button">Browse More Shows</a>
+            </div>
+        </section>
+
+        <!-- Shown when the booking cannot be paid -->
+        <section id="errorBox" class="booking-box confirm-box hidden">
+            <h1>Payment <span>not available</span></h1>
+            <p id="errorText" class="confirm-text"></p>
+            <div class="action-row">
+                <a href="../Users/my-bookings.html" class="main-button">Go to My Bookings</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../Storage/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="../API/payment.js"></script>
+</body>
+</html>

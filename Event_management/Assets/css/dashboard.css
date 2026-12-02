@@ -1,0 +1,388 @@
+/* ===== dashboard.css : styles for dashboard and profile pages ===== */
+
+.dashboard-page {
+    min-height: 60vh;
+    padding: 40px;
+}
+
+.dashboard-page h1 {
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.dashboard-page h2 {
+    margin: 25px 0 15px 0;
+}
+
+/* Small rounded label that shows the role */
+.role-badge {
+    display: inline-block;
+    background-color: var(--gold);
+    color: #000000;
+    padding: 2px 14px;
+    border-radius: 15px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Used by JavaScript to hide and show sections */
+.hidden {
+    display: none;
+}
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dash-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+.dash-card h3 {
+    color: var(--gold);
+    font-size: 32px;
+}
+
+.dash-card p {
+    color: var(--text-grey);
+}
+
+.coming-soon {
+    margin-top: 20px;
+    color: var(--text-grey);
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .dashboard-page {
+        padding: 30px 20px;
+    }
+
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== User dashboard ===== */
+
+/* Four statistic cards in one row */
+.dash-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 12px 0;
+}
+
+.section-top h3 {
+    font-size: 20px;
+}
+
+.small-link {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.small-link:hover {
+    text-decoration: underline;
+}
+
+/* ----- Profile card ----- */
+.profile-card {
+    margin-top: 25px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 5px 22px 15px 22px;
+}
+
+.profile-card .section-top {
+    margin-top: 15px;
+}
+
+.profile-card p {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-card p span {
+    color: var(--text-grey);
+}
+
+.profile-card p:last-child {
+    border-bottom: none;
+}
+
+/* ----- Tables ----- */
+.table-wrap {
+    overflow-x: auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 12px 14px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 12px 14px;
+    color: var(--text-grey);
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(245, 197, 24, 0.06);
+}
+
+.empty-cell {
+    text-align: center;
+    padding: 22px;
+}
+
+/* ----- Colored status labels ----- */
+.status-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #444a5e;
+    color: var(--text-white);
+}
+
+.status-paid,
+.status-confirmed,
+.status-published,
+.status-completed {
+    background-color: #1f6b34;
+    color: #bff5cb;
+}
+
+.status-valid {
+    background-color: #1f6b34;
+    color: #bff5cb;
+}
+
+.status-used {
+    background-color: #444a5e;
+    color: #d6d9e2;
+}
+
+.status-pending {
+    background-color: #7a5a14;
+    color: #ffe29a;
+}
+
+.status-upcoming {
+    background-color: #2f4a7a;
+    color: #c4d8ff;
+}
+
+.status-failed,
+.status-cancelled {
+    background-color: #7a2323;
+    color: #ffc2c2;
+}
+
+.status-refunded,
+.status-draft,
+.status-expired {
+    background-color: #444a5e;
+    color: #d6d9e2;
+}
+
+@media (max-width: 992px) {
+    .dash-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dash-grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Admin: event form and action buttons ===== */
+
+.event-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-grey);
+    font-size: 13px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-white);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.check-row input {
+    width: auto;
+    accent-color: #f5c518;
+}
+
+.field-note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-grey);
+}
+
+.form-message {
+    min-height: 22px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-message.success {
+    color: #4cd964;
+}
+
+.form-message.error {
+    color: #ff6b6b;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.gold-btn,
+.outline-btn {
+    padding: 10px 26px;
+    border-radius: 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.gold-btn {
+    background-color: var(--gold);
+    color: #000000;
+    border: 1px solid var(--gold);
+}
+
+.gold-btn:hover {
+    opacity: 0.85;
+}
+
+.outline-btn {
+    background-color: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.outline-btn:hover {
+    background-color: var(--gold);
+    color: #000000;
+}
+
+.edit-btn,
+.publish-btn,
+.delete-btn {
+    padding: 4px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: transparent;
+    margin-right: 6px;
+}
+
+.edit-btn,
+.publish-btn {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.edit-btn:hover,
+.publish-btn:hover {
+    background-color: var(--gold);
+    color: #000000;
+}
+
+.delete-btn {
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+}
+
+.delete-btn:hover {
+    background-color: #ff6b6b;
+    color: #000000;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .event-form {
+        grid-template-columns: 1fr;
+    }
+}
