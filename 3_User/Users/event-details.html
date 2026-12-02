@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/events.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+            <a href="../Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <main class="details-page">
+
+        <a href="../Users/events.html" class="back-link">&larr; Back to all shows</a>
+
+        <!-- Shown when the event is found (JavaScript fills the empty places) -->
+        <section id="detailsBox" class="details-box hidden">
+
+            <div id="detailsPoster" class="details-poster"></div>
+
+            <div class="details-info">
+                <p id="detailsCategory" class="show-category"></p>
+                <h1 id="detailsTitle"></h1>
+                <p id="detailsStatus"></p>
+                <div class="details-section">
+                    <h3>About the Event</h3>
+                    <p id="detailsDescription" class="details-description"></p>
+                    <div class="details-table">
+                        <p id="artistRow" class="hidden"><span>Artist</span> <strong id="detailsArtist"></strong></p>
+                        <p><span>Language</span> <strong id="detailsLanguage"></strong></p>
+                        <p><span>Duration</span> <strong id="detailsDuration"></strong></p>
+                        <p id="ageRow" class="hidden"><span>Age Limit</span> <strong id="detailsAge"></strong></p>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Date and Time</h3>
+                    <div class="details-table">
+                        <p><span>Date</span> <strong id="detailsDate"></strong></p>
+                        <p><span>Starts</span> <strong id="detailsTime"></strong></p>
+                        <p><span>Ends</span> <strong id="detailsEndTime"></strong></p>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Venue and Location</h3>
+                    <div class="details-table">
+                        <p><span>Venue</span> <strong id="detailsVenue"></strong></p>
+                        <p><span>Address</span> <strong id="detailsAddress"></strong></p>
+                        <p><span>City</span> <strong id="detailsCity"></strong></p>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Organizer Information</h3>
+                    <div class="details-table">
+                        <p><span>Organizer</span> <strong id="detailsOrganizer"></strong></p>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Ticket Pricing and Seats</h3>
+                    <div class="details-table">
+                        <p><span>Ticket Price</span> <strong id="detailsPrice"></strong></p>
+                        <p><span>Total Tickets</span> <strong id="detailsTotal"></strong></p>
+                        <p><span>Available Seats</span> <strong id="detailsSeats"></strong></p>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Booking Information</h3>
+                    <div class="details-table">
+                        <p><span>Event Status</span> <strong id="detailsEventStatus"></strong></p>
+                        <p><span>Booking Status</span> <strong id="detailsBookingStatus"></strong></p>
+                    </div>
+                </div>
+
+                <div class="details-bottom">
+                    <div>
+                        <p class="price-label">Ticket Price</p>
+                        <p id="detailsPriceBig" class="details-price"></p>
+                    </div>
+                    <button type="button" id="bookButton" class="book-now-button">Book Now</button>
+                </div>
+
+                <p id="bookMessage" class="book-message"></p>
+            </div>
+        </section>
+
+        <!-- Video (YouTube plays inside the page) or a poster preview when the event has no video -->
+        <section id="trailerBox" class="trailer-box hidden">
+            <h3 id="mediaTitle">Watch the Video</h3>
+            <div id="mediaBox" class="video-box"></div>
+        </section>
+
+        <!-- Shown when the event id is wrong or missing -->
+        <section id="notFoundBox" class="not-found-box hidden">
+            <h2>Event not found</h2>
+            <p>Sorry, we could not find this event. It may have been removed.</p>
+            <a href="../Users/events.html" class="book-now-button">Go to Shows</a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../API/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="js/event-details.js"></script>
+</body>
+</html>

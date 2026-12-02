@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/auth.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+            <a href="../Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <!-- SIGNUP FORM -->
+    <main class="auth-page">
+        <form id="signupForm" class="auth-box" novalidate>
+            <h1>Create <span>Account</span></h1>
+            <p class="auth-subtitle">Join Smart Seat and book your perfect seat.</p>
+
+            <div class="field">
+                <label for="nameInput">Full Name</label>
+                <input type="text" id="nameInput" placeholder="Enter your full name">
+                <p class="error-message" id="nameError"></p>
+            </div>
+
+            <div class="field">
+                <label for="emailInput">Email</label>
+                <input type="text" id="emailInput" placeholder="Enter your email">
+                <p class="error-message" id="emailError"></p>
+            </div>
+
+            <div class="field">
+                <label for="passwordInput">Password</label>
+                <input type="password" id="passwordInput" placeholder="Minimum 8 characters">
+                <p class="error-message" id="passwordError"></p>
+            </div>
+
+            <div class="field">
+                <label for="confirmPasswordInput">Confirm Password</label>
+                <input type="password" id="confirmPasswordInput" placeholder="Enter password again">
+                <p class="error-message" id="confirmPasswordError"></p>
+            </div>
+
+            <button type="submit" class="auth-button">Signup</button>
+
+            <p id="signupMessage" class="form-message"></p>
+
+            <p class="auth-link">Already have an account? <a href="../Users/login.html">Login</a></p>
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../API/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="js/signup.js"></script>
+</body>
+</html>
