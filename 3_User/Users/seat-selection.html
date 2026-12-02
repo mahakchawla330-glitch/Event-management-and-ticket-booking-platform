@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/booking.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+            <a href="../Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <main class="seat-page">
+
+        <!-- Shown when the event is found -->
+        <section id="seatBox" class="hidden">
+            <a id="backLink" href="../Users/events.html" class="back-link">&larr; Back to event details</a>
+
+            <h1 id="eventTitle"></h1>
+            <p id="eventInfo" class="event-info-line"></p>
+
+            <div class="seat-layout">
+
+                <!-- LEFT: screen, seats and legend -->
+                <div class="seat-area">
+                    <div class="screen">SCREEN / STAGE THIS WAY</div>
+
+                    <div class="seat-scroll">
+                        <div id="seatMap" class="seat-map"></div>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="legend-box seat-available"></i> Available</span>
+                        <span><i class="legend-box seat-selected"></i> Selected</span>
+                        <span><i class="legend-box seat-booked"></i> Booked</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: booking summary -->
+                <aside class="summary-box">
+                    <h2>Your Selection</h2>
+
+                    <p class="summary-row"><span>Selected seats</span> <strong id="selectedSeatsText">None</strong></p>
+                    <p class="summary-row"><span>Total seats</span> <strong id="seatCount">0</strong></p>
+                    <p class="summary-row"><span>Price per seat</span> <strong id="pricePerSeat"></strong></p>
+                    <p class="summary-row total-row"><span>Total amount</span> <strong id="totalAmount">&#8377;0</strong></p>
+
+                    <p id="seatMessage" class="seat-message"></p>
+
+                    <button type="button" id="continueButton" class="continue-button">Continue to Booking</button>
+                    <p class="small-note">You can select a maximum of 8 seats.</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Shown when the event id is wrong or missing -->
+        <section id="notFoundBox" class="not-found-box hidden">
+            <h2>Event not found</h2>
+            <p>Please choose an event first.</p>
+            <a href="../Users/events.html" class="continue-button link-button">Go to Shows</a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../API/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="js/seat-selection.js"></script>
+</body>
+</html>

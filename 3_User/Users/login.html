@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/auth.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+            <a href="../Users/my-bookings.html">My Bookings</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <!-- LOGIN FORM -->
+    <main class="auth-page">
+        <form id="loginForm" class="auth-box" novalidate>
+            <h1>Welcome <span>Back</span></h1>
+            <p class="auth-subtitle">Login to book your seats.</p>
+
+            <div class="field">
+                <label for="roleSelect">Login as</label>
+                <select id="roleSelect">
+                    <option value="user">User</option>
+                    <option value="manager">Manager</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="emailInput">Email</label>
+                <input type="text" id="emailInput" placeholder="Enter your email">
+                <p class="error-message" id="emailError"></p>
+            </div>
+
+            <div class="field">
+                <label for="passwordInput">Password</label>
+                <input type="password" id="passwordInput" placeholder="Enter your password">
+                <p class="error-message" id="passwordError"></p>
+            </div>
+
+            <button type="submit" class="auth-button">Login</button>
+
+            <p id="loginMessage" class="form-message"></p>
+
+            <p class="auth-link">New to Smart Seat? <a href="../Users/signup.html">Signup</a></p>
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../API/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
