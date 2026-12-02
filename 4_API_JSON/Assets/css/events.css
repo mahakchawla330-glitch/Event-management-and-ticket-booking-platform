@@ -1,0 +1,510 @@
+/* ===== events.css : styles for the events page (and event details page) ===== */
+
+.events-page {
+    padding: 40px;
+}
+
+.events-page h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+.events-page h1 span {
+    color: var(--gold);
+}
+
+.page-subtitle {
+    text-align: center;
+    color: var(--text-grey);
+    margin-bottom: 25px;
+}
+
+/* ----- Filter bar ----- */
+.filter-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.filter-item label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-grey);
+    font-size: 13px;
+}
+
+.filter-item input,
+.filter-item select {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-white);
+    font-size: 14px;
+}
+
+.filter-item input:focus,
+.filter-item select:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.clear-button {
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.clear-button:hover {
+    background-color: var(--gold);
+    color: #000000;
+}
+
+.result-count {
+    color: var(--text-grey);
+    margin-bottom: 15px;
+}
+
+/* ----- Event cards ----- */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.show-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.show-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* Poster is a colored box with an emoji (real images can be added later) */
+.show-poster {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.show-rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: var(--gold);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.show-info {
+    padding: 16px;
+}
+
+.show-info h3 {
+    margin-bottom: 4px;
+}
+
+.show-category {
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.show-description {
+    color: var(--text-grey);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.show-details p {
+    color: var(--text-grey);
+    font-size: 14px;
+}
+
+.show-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.show-price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.show-seats {
+    color: var(--text-grey);
+    font-size: 14px;
+}
+
+.show-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.details-button,
+.book-button {
+    flex: 1;
+    text-align: center;
+    padding: 9px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.details-button {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.details-button:hover {
+    background-color: var(--gold);
+    color: #000000;
+}
+
+.book-button {
+    background-color: var(--gold);
+    color: #000000;
+    border: 1px solid var(--gold);
+}
+
+.book-button:hover {
+    opacity: 0.85;
+}
+
+.sold-out {
+    flex: 1;
+    text-align: center;
+    padding: 9px;
+    border-radius: 20px;
+    background-color: #444a5e;
+    color: var(--text-grey);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.no-events {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-grey);
+    padding: 40px 0;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 992px) {
+    .filter-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .events-page {
+        padding: 30px 20px;
+    }
+
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Event details page ===== */
+
+.hidden {
+    display: none;
+}
+
+.details-page {
+    padding: 30px 40px 50px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--text-grey);
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.details-box {
+    display: flex;
+    gap: 35px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.details-poster {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 420px;
+    aspect-ratio: 16 / 9;
+    align-self: flex-start;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 110px;
+}
+
+.details-info {
+    flex: 1;
+}
+
+.details-info h1 {
+    font-size: 34px;
+    margin-bottom: 6px;
+}
+
+.details-rating {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.details-description {
+    color: var(--text-grey);
+    margin-bottom: 20px;
+}
+
+.details-table p {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.details-table span {
+    color: var(--text-grey);
+}
+
+.details-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+}
+
+.price-label {
+    color: var(--text-grey);
+    font-size: 14px;
+}
+
+.details-price {
+    color: var(--gold);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.book-now-button {
+    display: inline-block;
+    padding: 12px 34px;
+    background-color: var(--gold);
+    color: #000000;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.book-now-button:hover {
+    opacity: 0.85;
+}
+
+.book-now-button.disabled {
+    background-color: #444a5e;
+    color: var(--text-grey);
+    cursor: not-allowed;
+}
+
+.book-message {
+    margin-top: 14px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.book-message.error {
+    color: #ff6b6b;
+}
+
+.not-found-box {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.not-found-box h2 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.not-found-box p {
+    color: var(--text-grey);
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .details-page {
+        padding: 25px 20px 40px 20px;
+    }
+
+    .details-box {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .details-poster {
+        flex: none;
+        width: 100%;
+        font-size: 80px;
+    }
+
+    .details-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .book-message {
+        text-align: left;
+    }
+}
+
+
+/* ===== Trailer on the event details page ===== */
+.trailer-box {
+    margin-top: 30px;
+}
+
+.trailer-box h3 {
+    margin-bottom: 12px;
+}
+
+.video-box iframe,
+.trailer-box iframe {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+}
+
+
+/* Video player / poster preview (16:9, never stretched) */
+.video-box {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.video-box iframe {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+}
+
+.video-play {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    cursor: pointer;
+    background-color: #000;
+    background-size: cover;
+    background-position: center;
+}
+
+.play-icon {
+    display: inline-block;
+    width: 72px;
+    height: 72px;
+    line-height: 72px;
+    border-radius: 50%;
+    background-color: rgba(245, 197, 24, 0.92);
+    color: #000;
+    font-size: 30px;
+    padding-left: 5px;
+}
+
+.video-play:hover .play-icon {
+    transform: scale(1.1);
+}
+
+.poster-preview {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.poster-preview .poster-img {
+    object-fit: contain;        /* show the whole poster in the preview */
+}
+
+/* Status label inside the details page (not on a poster) and hidden detail rows */
+#detailsStatus .event-status {
+    position: static;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.details-table p.hidden {
+    display: none;
+}
+
+
+/* Sections on the event details page */
+.details-section {
+    margin-top: 18px;
+}
+
+.details-section h3 {
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.details-table strong {
+    text-align: right;
+    margin-left: 20px;
+}
