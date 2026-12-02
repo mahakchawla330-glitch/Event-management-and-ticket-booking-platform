@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard | Smart Seat</title>
+    <link rel="stylesheet" href="../Assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/dashboard.css">
+    <link rel="stylesheet" href="../Assets/css/manager.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Smart<span>Seat</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../Users/events.html">Shows</a>
+        </nav>
+
+        <a href="../Users/login.html" class="nav-login">Login / Register</a>
+    </header>
+
+    <div class="manager-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <button type="button" class="side-link active" data-section="overview">Overview</button>
+            <button type="button" class="side-link" data-section="events">My Events</button>
+            <button type="button" class="side-link" data-section="bookings">Bookings</button>
+            <button type="button" class="side-link" data-section="verification">Verify Entry</button>
+            <button type="button" class="side-link" id="sideLogout">Logout</button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="manager-main">
+            <h1 id="welcomeText">Welcome</h1>
+
+            <!-- Overview -->
+            <section id="overviewSection" class="tab-section">
+                <div class="dash-grid dash-grid-4">
+                    <div class="dash-card"><h3 id="statEvents">0</h3><p>Total Events</p></div>
+                    <div class="dash-card"><h3 id="statBookings">0</h3><p>Total Bookings</p></div>
+                    <div class="dash-card"><h3 id="statUpcoming">0</h3><p>Upcoming Events</p></div>
+                    <div class="dash-card"><h3 id="statCompleted">0</h3><p>Completed Events</p></div>
+                </div>
+
+                <div class="dash-grid dash-grid-4">
+                    <div class="dash-card"><h3 id="statRevenue">0</h3><p>Total Revenue</p></div>
+                    <div class="dash-card"><h3 id="statPaid">0</h3><p>Paid Bookings</p></div>
+                    <div class="dash-card"><h3 id="statTicketsSold">0</h3><p>Tickets Sold</p></div>
+                    <div class="dash-card"><h3 id="statCheckedIn">0</h3><p>Tickets Checked In</p></div>
+                </div>
+
+                <div class="chart-grid">
+                    <div class="panel">
+                        <h3>Seats Booked per Event</h3>
+                        <div id="seatsChart"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Bookings by Status</h3>
+                        <div id="statusChart"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Revenue per Event</h3>
+                        <div id="revenueChart"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Entry Check-in per Event</h3>
+                        <div id="checkinChart"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Activities</h3>
+                    <ul id="activityList" class="activity-list"></ul>
+                </div>
+            </section>
+
+            <!-- My Events: add, edit and publish/unpublish - managers cannot delete (code is in ../Admin/js/admin.js) -->
+            <section id="eventsSection" class="tab-section hidden">
+            <div class="section-top">
+                <h3 id="eventFormTitle">Add New Event</h3>
+            </div>
+
+            <form id="eventForm" class="event-form" novalidate>
+                <div class="form-field">
+                    <label for="eventTitle">Event title</label>
+                    <input type="text" id="eventTitle" placeholder="Example: Rock Night Live">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventCategory">Category</label>
+                    <select id="eventCategory">
+                        <option value="Concerts">Concerts</option>
+                        <option value="Music Festival">Music Festival</option>
+                        <option value="EDM">EDM</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="New Year Party">New Year Party</option>
+                        <option value="Movies">Movies</option>
+                        <option value="Theatre">Theatre</option>
+                        <option value="Sports">Sports</option>
+                    </select>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="3" placeholder="Write 2-3 lines about the event"></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="eventLanguage">Language</label>
+                    <input type="text" id="eventLanguage" placeholder="English / Hindi">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventDuration">Duration</label>
+                    <input type="text" id="eventDuration" placeholder="2h 30m">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventDate">Date</label>
+                    <input type="date" id="eventDate">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventTime">Start time</label>
+                    <input type="time" id="eventTime">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventEndTime">End time</label>
+                    <input type="time" id="eventEndTime">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventVenue">Venue</label>
+                    <input type="text" id="eventVenue" placeholder="Example: City Arena">
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="eventAddress">Complete venue address</label>
+                    <input type="text" id="eventAddress" placeholder="Street, area, city, state, pin code">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventLocation">City</label>
+                    <input type="text" id="eventLocation" placeholder="Example: Delhi">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventOrganizer">Organizer</label>
+                    <input type="text" id="eventOrganizer" placeholder="Organizer name">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventPrice">Ticket price (&#8377;)</label>
+                    <input type="number" id="eventPrice" min="1" step="1" placeholder="Example: 500">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventTotalSeats">Total tickets (1 to 80)</label>
+                    <input type="number" id="eventTotalSeats" min="1" max="80" value="80">
+                </div>
+
+                <div class="form-field">
+                    <label for="eventAvailableSeats">Available tickets (automatic)</label>
+                    <input type="number" id="eventAvailableSeats" readonly>
+                </div>
+
+                <div class="form-field">
+                    <label for="eventPoster">Poster image (choose a new file to replace the old one)</label>
+                    <input type="file" id="eventPoster" accept="image/*">
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="eventTrailer">YouTube trailer link (optional)</label>
+                    <input type="text" id="eventTrailer" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+
+                <div class="form-field full-width">
+                    <label class="check-row">
+                        <input type="checkbox" id="eventPublished" checked>
+                        Published (visible to visitors)
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" id="eventPopular">
+                        Show in "Popular Events" on the home page
+                    </label>
+                    <p class="field-note">The seat map has 80 seats (8 rows x 10 seats). Total tickets decides how many of them are for sale.</p>
+                </div>
+
+                <div class="full-width">
+                    <p id="eventFormMessage" class="form-message"></p>
+                    <div class="form-buttons">
+                        <button type="submit" id="eventSaveButton" class="gold-btn">Add Event</button>
+                        <button type="button" id="eventCancelEdit" class="outline-btn hidden">Cancel Edit</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="section-top">
+                <h3>My Events</h3>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Price</th>
+                            <th>Seats left</th>
+                            <th>Created by</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+            <!-- Bookings: bookings of this manager's events only (Phase 5, code in js/manager.js) -->
+            <section id="bookingsSection" class="tab-section hidden">
+                <div class="section-top">
+                    <h3>Bookings <span id="bookingCount" class="count-text"></span></h3>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="bookingSearch" placeholder="Search booking ID, customer or event">
+                    <select id="bookingEventFilter"></select>
+                    <select id="bookingPaymentFilter">
+                        <option value="">All payments</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                    <select id="bookingStatusFilter">
+                        <option value="">All booking status</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Event</th>
+                                <th>Event date</th>
+                                <th>Tickets</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Details of one booking (opens when "View" is clicked) -->
+                <div id="bookingDetails" class="panel hidden">
+                    <h3>Booking Details</h3>
+                    <div id="bookingDetailsGrid" class="detail-grid"></div>
+                    <button type="button" id="bookingDetailsClose" class="outline-btn">Close</button>
+                </div>
+            </section>
+
+            <!-- Manual Booking ID Verification -->
+            <section id="verificationSection" class="tab-section hidden">
+                <div class="panel">
+                    <h3>&#128274; Manual Booking Verification</h3>
+                    <p class="empty-text">Enter the customer's Booking ID to verify their booking and allow entry.</p>
+
+                    <div class="filter-bar" style="margin-top:18px;">
+                        <input type="text" id="bookingIdInput" placeholder="Enter Booking ID, e.g. SS1767890123456" style="text-transform:uppercase;">
+                        <button type="button" id="bookingVerifyBtn" class="gold-btn">Verify &amp; Check In</button>
+                    </div>
+
+                    <div id="verifyResult" class="verify-result hidden"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Smart Seat</p>
+    </footer>
+
+    <script src="../API/storage.js"></script>
+    <script src="../API/main.js"></script>
+    <script src="../Admin/js/admin.js"></script>
+    <script src="js/manager.js"></script>
+</body>
+</html>
